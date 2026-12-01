@@ -1,9 +1,12 @@
-use std::collections::HashMap;
+use std::{cmp::Ordering, collections::HashMap};
 
 use eyre::Result;
 use itertools::Itertools;
 
-pub fn part1(input: &str) -> Result<usize> {
+fn solve<F>(cmp: F, input: &str) -> Result<usize>
+where
+    F: FnMut(&(&usize, &usize), &(&usize, &usize)) -> Ordering,
+{
     let res = input
         .lines()
         .map(str::parse::<usize>)
@@ -19,12 +22,20 @@ pub fn part1(input: &str) -> Result<usize> {
             }
 
             freq.iter()
-                .sorted_by(|a, b| Ord::cmp(b.1, a.1))
+                .sorted_by(cmp)
                 .take(3)
                 .fold(1, |acc, e| acc * e.0)
         });
 
     Ok(res?)
+}
+
+pub fn part1(input: &str) -> Result<usize> {
+    solve(|a, b| Ord::cmp(b.1, a.1), input)
+}
+
+pub fn part2(input: &str) -> Result<usize> {
+    solve(|a, b| Ord::cmp(a.1, b.1), input)
 }
 
 #[test]
@@ -51,4 +62,5 @@ fn example() {
 43
 76";
     assert_eq!(part1(INPUT).unwrap(), 186276);
+    assert_eq!(part2(INPUT).unwrap(), 193050);
 }
