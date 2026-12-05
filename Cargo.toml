@@ -5,4 +5,5 @@ edition = "2024"
 
 [dependencies]
 eyre = "0.6.14"
+frozenset = "0.2.2"
 itertools = "0.15.0"
