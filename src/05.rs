@@ -97,8 +97,30 @@ pub fn part1(input: &str) -> Result<usize> {
     Ok(res.iter().sum())
 }
 
-pub fn part2(_input: &str) -> Result<usize> {
-    todo!()
+fn brute(buttons: &HashSet<Command>) -> HashSet<usize> {
+    let mut seen = HashSet::from([0]);
+    let mut new = HashSet::from([0]);
+    while !new.is_empty() {
+        let mut next = HashSet::new();
+        for n in &new {
+            for b in buttons {
+                let state = perform_command(*n, &b);
+                if state <= 9999 && !seen.contains(&state) {
+                    next.insert(state);
+                    seen.insert(state);
+                }
+            }
+        }
+        new = next;
+    }
+
+    seen
+}
+
+pub fn part2(input: &str) -> Result<usize> {
+    let buttons = parse_microwave(input)?;
+    let seen = brute(&buttons);
+    Ok(seen.iter().sum())
 }
 
 #[test]
@@ -108,4 +130,5 @@ fn example() {
 ";
 
     assert_eq!(part1(INPUT).unwrap(), 4268);
+    assert_eq!(part2(INPUT).unwrap(), 35332647);
 }
