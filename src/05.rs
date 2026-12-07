@@ -60,10 +60,7 @@ fn parse_microwave(input: &str) -> Result<HashSet<Command>> {
                 let b = pairs.next().unwrap().as_str().parse().unwrap();
                 Command::Replace(a, b)
             }
-            v => {
-                dbg!(v);
-                unreachable!()
-            }
+            _ => unreachable!(),
         }
     }
 
