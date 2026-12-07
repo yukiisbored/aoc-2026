@@ -1,0 +1,21 @@
+WHITESPACE = _{ " " | "\t" | "\r" | "\n" }
+
+value = { ASCII_DIGIT+ }
+
+octalBtn     = { "[oct]" }
+backspaceBtn = { "[bksp]" }
+multiplyBtn  = { "[*" ~ value ~ "]" }
+divideBtn    = { "[/" ~ value ~ "]" }
+valueBtn     = { "[" ~ value ~ "]" }
+replaceBtn   = { "[" ~ value ~ "->" ~ value ~ "]" }
+
+btn = {
+      octalBtn
+    | backspaceBtn
+    | multiplyBtn
+    | divideBtn
+    | valueBtn
+    | replaceBtn
+}
+
+microwave = _{SOI ~ btn* ~ EOI}
